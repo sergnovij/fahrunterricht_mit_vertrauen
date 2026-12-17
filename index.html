@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Einfühlsamer Fahrunterricht mit Susanne Hartung. Sicher fahren lernen – in Deinem Tempo.">
+  <title>Susanne Hartung | Fahrunterricht mit Ruhe und Vertrauen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:#183b3a; --muted:#607775; --teal:#2f7771; --teal-dark:#225b57;
+      --mint:#e5f0e9; --mint2:#f2f7f2; --sand:#f5efe4; --coral:#df896f;
+      --white:#fffefa; --line:#dce7df; --shadow:0 18px 50px rgba(24,59,58,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--white);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+    h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.12;letter-spacing:-.035em;margin:0 0 18px}
+    h1{font-size:clamp(2.8rem,6.2vw,5.6rem);max-width:780px}
+    h2{font-size:clamp(2rem,4vw,3.35rem)}
+    h3{font-size:1.25rem}
+    p{margin:0 0 16px;color:var(--muted)}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:20px}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--coral)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:999px;background:var(--teal);color:white;font-weight:700;transition:.2s;box-shadow:0 8px 20px rgba(47,119,113,.18)}
+    .button:hover{background:var(--teal-dark);transform:translateY(-2px)}
+    .button.secondary{background:transparent;color:var(--teal);border:1px solid #aac8bd;box-shadow:none}
+    .button.secondary:hover{background:var(--mint)}
+    .topbar{background:var(--ink);color:#eaf3ed;font-size:.82rem;padding:9px 0}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(220,231,223,.8)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.03em}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:var(--teal);display:grid;place-items:center;color:white;font-size:1.2rem}
+    .brand small{display:block;color:var(--muted);font:500 .68rem "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    .navlinks{display:flex;align-items:center;gap:25px;font-size:.9rem;font-weight:600;color:#496461}
+    .navlinks a:hover{color:var(--coral)}
+    .navlinks .button{color:white;padding:11px 18px}
+    .menu{display:none;border:0;background:var(--mint);color:var(--ink);border-radius:12px;padding:10px 13px;font-size:1.1rem}
+    .hero{position:relative;overflow:hidden;padding:86px 0 92px;background:linear-gradient(112deg,#f1f7f1 0%,#f8f4eb 66%,#f6e8df 100%)}
+    .hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(47,119,113,.16);border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 42px rgba(47,119,113,.035),0 0 0 86px rgba(47,119,113,.025)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}
+    .hero p{font-size:1.13rem;max-width:590px;margin-bottom:28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted);font-size:.86rem}
+    .tiny-avatars{display:flex}
+    .tiny-avatars span{width:29px;height:29px;border-radius:50%;background:#c9ddd1;border:2px solid #f1f7f1;margin-left:-7px}
+    .tiny-avatars span:first-child{margin-left:0;background:#e8c1ad}
+    .tiny-avatars span:nth-child(2){background:#b4cbc3}
+    .tiny-avatars span:nth-child(3){background:#e8d6a9}
+    .hero-art{min-height:475px;position:relative;display:grid;place-items:center}
+    .road-card{position:relative;width:min(100%,430px);height:430px;border-radius:48% 48% 35% 35%;background:linear-gradient(145deg,#c8ded2,#e8eee3);overflow:hidden;box-shadow:var(--shadow)}
+    .road-card:before{content:"";position:absolute;width:190px;height:530px;background:#78958a;left:120px;top:90px;transform:rotate(25deg);border-radius:50%}
+    .road-card:after{content:"";position:absolute;width:7px;height:410px;border-left:3px dashed rgba(255,255,255,.8);left:220px;top:125px;transform:rotate(25deg)}
+    .sun{position:absolute;width:118px;height:118px;border-radius:50%;background:#e6ad8e;right:35px;top:42px}
+    .car{position:absolute;z-index:2;left:95px;bottom:88px;width:230px;height:112px;background:#fffefa;border-radius:60px 75px 28px 28px;box-shadow:0 18px 25px rgba(24,59,58,.18);transform:rotate(-8deg)}
+    .car:before{content:"";position:absolute;left:48px;top:-48px;width:130px;height:67px;background:#d9e8df;border:8px solid #fffefa;border-bottom:0;border-radius:65px 65px 0 0}
+    .car:after{content:"";position:absolute;left:35px;bottom:-17px;width:42px;height:42px;border-radius:50%;background:#234d49;box-shadow:135px 0 #234d49}
+    .car-label{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;background:var(--white);padding:10px 17px;border-radius:999px;font-weight:700;font-size:.82rem;box-shadow:var(--shadow)}
+    .floating{position:absolute;z-index:4;background:white;padding:14px 17px;border-radius:16px;box-shadow:var(--shadow);font-size:.85rem;font-weight:700}
+    .floating.one{top:48px;left:-15px}.floating.two{right:-15px;bottom:80px}
+    .floating span{display:block;font-size:.72rem;color:var(--muted);font-weight:500}
+    .trust-strip{background:var(--white);border-bottom:1px solid var(--line)}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:25px 0}
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;color:var(--ink);font-weight:700;font-size:.92rem}
+    .trust-icon{width:40px;height:40px;border-radius:13px;background:var(--mint);display:grid;place-items:center;color:var(--teal);font-size:1.15rem}
+    section{padding:94px 0}
+    .intro{text-align:center;max-width:760px;margin:0 auto 48px}
+    .intro p{font-size:1.05rem}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{padding:28px;background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(24,59,58,.04)}
+    .card-icon{width:48px;height:48px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:1.35rem;margin-bottom:22px}
+    .card p{font-size:.94rem;margin-bottom:0}
+    .soft{background:var(--mint2)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .portrait-illustration{min-height:470px;border-radius:34px;background:linear-gradient(145deg,#e8d7c6,#d4e4d8);position:relative;overflow:hidden;display:grid;place-items:center}
+    .portrait-illustration:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#e9b99d;top:55px;left:50%;transform:translateX(-50%)}
+    .portrait-illustration:after{content:"";position:absolute;width:390px;height:270px;border-radius:48% 48% 0 0;background:#547d70;bottom:-80px;left:50%;transform:translateX(-50%)}
+    .portrait-caption{position:absolute;z-index:2;bottom:24px;left:24px;background:white;border-radius:14px;padding:13px 17px;font-size:.85rem;font-weight:700}
+    .quote{background:var(--ink);color:white;padding:76px 0;text-align:center}
+    .quote blockquote{font:600 clamp(1.7rem,3.4vw,2.7rem)/1.3 Manrope,sans-serif;letter-spacing:-.035em;max-width:880px;margin:0 auto 20px}
+    .quote p{color:#c6d9d2;margin:0}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;counter-reset:step}
+    .step{padding:24px 20px;border-top:2px solid #b5d0c4;position:relative}
+    .step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--coral);font:800 1.5rem Manrope,sans-serif;margin-bottom:22px}
+    .step p{font-size:.9rem}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{background:white;border:1px solid var(--line);border-radius:22px;padding:25px}
+    .stars{color:#d38a5f;letter-spacing:3px;margin-bottom:14px}
+    .review blockquote{margin:0 0 20px;color:#405b57;font-size:.96rem}
+    .reviewer{font-weight:700;font-size:.9rem}
+    .reviewer small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+    .fiction-note{background:#fff1e9;color:#87543e;border:1px solid #f0cbb8;border-radius:12px;padding:12px 15px;font-size:.82rem;margin:0 auto 22px;max-width:800px}
+    .cta{background:linear-gradient(120deg,#e6f0e8,#f5e9df);padding:75px 0}
+    .cta-box{display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta h2{max-width:670px;margin-bottom:12px}
+    .cta p{margin:0}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+    .contact-details{display:grid;gap:16px;margin-top:25px}
+    .contact-detail{display:flex;gap:13px;align-items:center;color:var(--muted)}
+    form{display:grid;gap:14px;background:white;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+    label{display:block;font-size:.83rem;font-weight:700;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:13px 14px;border:1px solid #d5e1d9;border-radius:12px;font:inherit;color:var(--ink);background:#fffefa}
+    textarea{min-height:120px;resize:vertical}
+    input:focus,textarea:focus,select:focus{outline:2px solid #9bc5b3;border-color:transparent}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-hint{font-size:.78rem;color:var(--muted)}
+    footer{background:var(--ink);color:#eaf3ed;padding:35px 0}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    footer p{color:#b9cdc5;margin:5px 0 0;font-size:.82rem}
+    footer a{color:#eaf3ed;font-size:.85rem}
+    .mobile-cta{display:none}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:var(--white);padding:20px 25px 25px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}.menu{display:block}
+      .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
+      .hero{padding:65px 0}.hero-art{min-height:390px}.road-card{height:365px;width:350px;max-width:100%}
+      .cards,.reviews{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .portrait-illustration{min-height:390px}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 32px,1160px)}
+      .topbar .wrap{justify-content:center;text-align:center}
+      .hero{padding:54px 0 60px}.hero-art{min-height:340px}
+      .road-card{height:320px;width:300px}.car{transform:scale(.8) rotate(-8deg);left:35px;bottom:70px}
+      .floating.one{left:0;top:25px}.floating.two{right:0;bottom:35px}
+      section{padding:70px 0}.cards,.reviews,.trust-grid,.steps{grid-template-columns:1fr}
+      .trust-item{justify-content:flex-start}
+      .cta-box{display:block}.cta-box .button{margin-top:22px}
+      .form-row{grid-template-columns:1fr}
+      footer .wrap{display:block}footer .links{margin-top:15px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Fahrunterricht mit Ruhe, Geduld und persönlicher Begleitung</span><span>Berlin · Termine nach Vereinbarung</span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#start"><span class="brand-mark">S</span><span>Susanne Hartung<small>Fahrunterricht mit Vertrauen</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#ansatz">Mein Ansatz</a><a href="#angebot">Angebot</a><a href="#ablauf">So arbeiten wir</a><a href="#stimmen">Stimmen</a><a class="button" href="#kontakt">Lass uns sprechen</a>
+      </nav>
+      <button class="menu" id="menu" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Individueller Fahrunterricht in Berlin</div>
+          <h1>Sicher fahren lernen. <span style="color:var(--teal)">In Deinem Tempo.</span></h1>
+          <p>Du wirst am Steuer schnell nervös? Bestimmte Verkehrssituationen machen Dir Angst? Oder Du möchtest einfach in einer ruhigen, wertschätzenden Atmosphäre fahren lernen? Ich begleite Dich mit Geduld, Aufmerksamkeit und einem offenen Ohr.</p>
+          <div class="hero-actions"><a class="button" href="#kontakt">Unverbindlich kennenlernen <span>→</span></a><a class="button secondary" href="#ansatz">So arbeite ich</a></div>
+          <div class="hero-note"><div class="tiny-avatars"><span></span><span></span><span></span></div><span>Ohne Druck. Ohne Bewertung. Schritt für Schritt.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration eines Autos auf einer ruhigen Straße">
+          <div class="road-card"><div class="sun"></div><div class="car"></div><div class="car-label">Du sitzt am Steuer. Ich bin an Deiner Seite.</div></div>
+          <div class="floating one">🌿 In Deinem Tempo<span>Wir üben, was Du brauchst.</span></div>
+          <div class="floating two">🤍 Mit Ruhe & Geduld<span>Fragen sind immer willkommen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="wrap trust-grid">
+      <div class="trust-item"><span class="trust-icon">♡</span><span>Einfühlsam & aufmerksam</span></div>
+      <div class="trust-item"><span class="trust-icon">↗</span><span>Individuell statt Schema F</span></div>
+      <div class="trust-item"><span class="trust-icon">◎</span><span>Lernen ohne Leistungsdruck</span></div>
+    </div></div>
+
+    <section id="ansatz">
+      <div class="wrap">
+        <div class="intro"><div class="eyebrow">Du bist nicht allein damit</div><h2>Fahren lernen darf sich sicher anfühlen.</h2><p>Angst, Anspannung oder Unsicherheit am Steuer sind nichts, wofür Du Dich schämen musst. Du musst nicht erst mutig sein, um anzufangen. Wir schauen gemeinsam, was Dir hilft – und gehen in kleinen, nachvollziehbaren Schritten vor.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">🌱</div><h3>Wenn Du schnell nervös wirst</h3><p>Wir nehmen Tempo heraus, sprechen über Deine Unsicherheiten und bauen Situationen so auf, dass Du Dich zunehmend orientieren und sicherer fühlen kannst.</p></article>
+          <article class="card"><div class="card-icon">🧭</div><h3>Wenn bestimmte Situationen Angst machen</h3><p>Ob dichter Verkehr, große Kreuzungen, Einfädeln oder Parken: Wir üben gezielt und wiederholen so oft, wie es für Dich sinnvoll ist.</p></article>
+          <article class="card"><div class="card-icon">🤝</div><h3>Wenn Du schlechte Erfahrungen gemacht hast</h3><p>Du wirst ernst genommen. Wir sprechen darüber, was passiert ist und was Du brauchst, um Dich beim Fahren wieder mehr auf Dich verlassen zu können.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="angebot">
+      <div class="wrap split">
+        <div class="portrait-illustration"><div class="portrait-caption">Persönlich. Zugewandt. Auf Augenhöhe.</div></div>
+        <div>
+          <div class="eyebrow">Wer Dich begleitet</div>
+          <h2>Ich sehe zuerst den Menschen – nicht den Fehler.</h2>
+          <p>Ich bin Susanne Hartung. In meiner Arbeit als Fotografin habe ich gelernt, wie wichtig Vertrauen, Zeit und eine entspannte Atmosphäre sind. Viele Menschen kommen zu mir und sagen: „Ich bin nicht fotogen.“ Meine Aufgabe ist es, ihnen den Druck zu nehmen und ihnen Raum zu geben, ganz sie selbst zu sein.</p>
+          <p>Diese Haltung bringe ich auch in den Fahrunterricht mit. Nicht jeder Mensch lernt gleich. Manche brauchen klare Erklärungen, andere Wiederholung, eine Pause oder erst einmal ein Gespräch. Ich höre zu und richte den Unterricht an Dir und Deinen Bedürfnissen aus.</p>
+          <a class="button secondary" href="#kontakt">Lern mich kennen →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote"><div class="wrap"><blockquote>„Du musst nicht sofort alles können. Wir finden gemeinsam heraus, was Dir hilft – Schritt für Schritt.“</blockquote><p>Susanne Hartung · Fahrlehrerin</p></div></section>
+
+    <section id="ablauf">
+      <div class="wrap">
+        <div class="intro"><div class="eyebrow">So läuft es ab</div><h2>Ein guter Anfang ist ein Gespräch.</h2><p>Du musst Dich nicht gleich zu einer Fahrstunde verpflichten. Erst einmal können wir in Ruhe besprechen, was Dich beschäftigt und wie ich Dich unterstützen kann.</p></div>
+        <div class="steps">
+          <div class="step"><h3>Wir lernen uns kennen</h3><p>Du erzählst, was Du Dir wünschst und welche Situationen Dir schwerfallen. Es gibt keine falschen Fragen.</p></div>
+          <div class="step"><h3>Wir legen Dein Tempo fest</h3><p>Wir vereinbaren kleine, realistische Lernschritte und besprechen, was Dir Sicherheit gibt.</p></div>
+          <div class="step"><h3>Wir üben gemeinsam</h3><p>Wir beginnen dort, wo Du Dich bereit fühlst, und steigern die Anforderungen nach und nach.</p></div>
+          <div class="step"><h3>Du gewinnst Vertrauen</h3><p>Wir schauen auf das, was schon gelingt, und passen den Weg immer wieder an Dich an.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="stimmen">
+      <div class="wrap">
+        <div class="intro"><div class="eyebrow">Erfahrungen</div><h2>Was Lernende sagen könnten.</h2><p>Vertrauen entsteht durch echte Begegnungen. Hier ist Platz für Rückmeldungen von Menschen, die mit Susanne gelernt haben.</p></div>
+        <div class="fiction-note"><strong>Hinweis zum Prototyp:</strong> Die folgenden Bewertungen sind frei erfunden und dienen ausschließlich als Platzhalter für das Design. Vor einer Veröffentlichung müssen sie durch echte, freigegebene Kundenstimmen ersetzt oder vollständig entfernt werden.</div>
+        <div class="reviews">
+          <article class="review"><div class="stars">★★★★★</div><blockquote>„Ich hatte große Angst vor dem Fahren in der Stadt. Susanne hat nie Druck gemacht und mir alles ruhig erklärt. Zum ersten Mal hatte ich das Gefühl, dass ich in meinem Tempo lernen darf.“</blockquote><div class="reviewer">Mara (fiktiv)<small>Platzhalter-Bewertung</small></div></article>
+          <article class="review"><div class="stars">★★★★★</div><blockquote>„Nach einer längeren Pause wollte ich wieder sicherer werden. Die Fahrstunden waren aufmerksam, geduldig und genau auf meine Fragen abgestimmt. Das hat mir unglaublich geholfen.“</blockquote><div class="reviewer">Jonas (fiktiv)<small>Platzhalter-Bewertung</small></div></article>
+          <article class="review"><div class="stars">★★★★★</div><blockquote>„Ich durfte Fehler machen, nachfragen und auch einmal kurz durchatmen. Susanne hat mir geholfen, wieder mehr Vertrauen in mich selbst zu bekommen.“</blockquote><div class="reviewer">Leonie (fiktiv)<small>Platzhalter-Bewertung</small></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="wrap cta-box"><div><div class="eyebrow">Der erste Schritt</div><h2>Du musst das nicht allein schaffen.</h2><p>Erzähl mir, was Dich beschäftigt. Wir finden gemeinsam heraus, ob und wie ich Dich unterstützen kann.</p></div><a class="button" href="#kontakt">Kontakt aufnehmen →</a></div></section>
+
+    <section id="kontakt">
+      <div class="wrap contact-grid">
+        <div><div class="eyebrow">Kontakt</div><h2>Lass uns ganz in Ruhe sprechen.</h2><p>Schreib mir ein paar Zeilen oder frag nach einem unverbindlichen Kennenlernen. Du musst Deine Situation nicht perfekt erklären können. Wir fangen einfach dort an, wo Du gerade stehst.</p>
+          <div class="contact-details">
+            <div class="contact-detail"><span class="trust-icon">✉</span><span>E-Mail: <strong>kontakt@beispiel.de</strong></span></div>
+            <div class="contact-detail"><span class="trust-icon">⌖</span><span>Berlin · genaue Einsatzgebiete nach Vereinbarung</span></div>
+            <div class="contact-detail"><span class="trust-icon">◷</span><span>Antwort in der Regel innerhalb von zwei Werktagen</span></div>
+          </div>
+          <p class="form-hint" style="margin-top:20px">Die Kontaktdaten sind Platzhalter und müssen vor Veröffentlichung ergänzt werden.</p>
+        </div>
+        <form id="contactForm">
+          <div class="form-row"><div><label for="name">Dein Name</label><input id="name" name="name" required placeholder="Wie darf ich Dich nennen?"></div><div><label for="email">Deine E-Mail</label><input id="email" name="email" type="email" required placeholder="name@beispiel.de"></div></div>
+          <div><label for="topic">Worum geht es ungefähr?</label><select id="topic" name="topic"><option>Ich möchte nach einer Pause wieder fahren</option><option>Ich werde in bestimmten Situationen nervös</option><option>Ich habe Angst vor dem Straßenverkehr</option><option>Ich möchte Fahrunterricht kennenlernen</option><option>Etwas anderes</option></select></div>
+          <div><label for="message">Was möchtest Du mir erzählen?</label><textarea id="message" name="message" required placeholder="Du kannst ganz frei schreiben – nur so viel, wie Du möchtest."></textarea></div>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" required style="width:auto;margin-top:5px"> <span class="form-hint">Ich bin damit einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. (Prototyp: Datenschutzhinweis ergänzen.)</span></label>
+          <button class="button" type="submit">Nachricht vorbereiten →</button>
+          <div class="form-hint" id="formMessage">Demo-Formular: Es werden keine Daten übertragen oder gespeichert.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><div><strong>Susanne Hartung</strong><p>Fahrunterricht mit Ruhe und Vertrauen · Berlin</p></div><div class="links"><a href="#">Impressum</a>　<a href="#">Datenschutz</a>　<a href="#start">Nach oben ↑</a></div><p>© <span id="year"></span> Susanne Hartung</p></div></footer>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const nav = document.getElementById('navlinks');
+    menu.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.textContent='☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formMessage').textContent =
+        'Vielen Dank! Dies ist ein Design-Prototyp. Für den echten Versand muss das Formular mit dem ASP.NET-Backend verbunden werden.';
+    });
+  </script>
+</body>
+</html>
